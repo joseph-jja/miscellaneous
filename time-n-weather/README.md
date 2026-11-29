@@ -8,5 +8,5 @@
 }
 ```
 
-![Screenshot of current rust implementation](./Screenshot_2026-07-11_11_29_31_AM.png)
+![Screenshot of current rust implementation](./Screenshot_2026-11-28.png)
 
