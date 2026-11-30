@@ -1,0 +1,27 @@
+services: 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports: 
+      - "11434:11434" 
+    volumes:
+      - /public/ollama:/root/.ollama
+    environment: 
+      - OLLAMA_KEEP_ALIVE=24h
+    deploy:
+      resources:
+        reservations:
+          devices: 
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  router: 
+    build: .
+      container_name: ollama-router
+      depends_on:
+        - ollama
+      environment:
+        OLLAMA_HOST=http://localhost:11434
+        FISH_MODEL=qwen2.5:7b
+        FISH_MED_MODEL=medgemma:4b
