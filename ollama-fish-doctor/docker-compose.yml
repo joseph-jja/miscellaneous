@@ -1,13 +1,19 @@
+networks:
+  ollama-network:
+    ipam:
+      config:
+        - subnet: 172.18.0.0/24
 services: 
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
     ports: 
-      - "11434:11434" 
+      - "127.0.0.1:11434:11434" 
     volumes:
       - /public/ollama:/root/.ollama
     environment: 
       - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_HOST=http://172.18.0.2:11434
     deploy:
       resources:
         reservations:
@@ -15,6 +21,9 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+    networks:
+      ollama-network:
+        ipv4_address: 172.18.0.2
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -24,10 +33,14 @@ services:
     volumes:
       - /public/ollama/open-webui:/app/backend/data
     environment:
-      - OLLAMA_BASE_URL=http://localhost:11434
+      - OLLAMA_BASE_URL=http://172.18.0.2:11434
+      - WEBUI_AUTH=False
     depends_on:
       - ollama
     restart: unless-stopped
+    networks:
+      ollama-network:
+        ipv4_address: 172.18.0.4
 
   router: 
     build: .
@@ -35,6 +48,6 @@ services:
     depends_on:
       - ollama
     environment:
-      - OLLAMA_HOST=http://localhost:11434
+      - OLLAMA_HOST=http://172.18.0.2:11434
       - FISH_MODEL=qwen2.5:7b
       - FISH_MED_MODEL=medgemma:4b
