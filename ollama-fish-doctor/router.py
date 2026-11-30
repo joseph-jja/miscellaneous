@@ -3,7 +3,7 @@ import sys
 import ollama
 
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
-ROUTER_MODEL = os.getenv("ROUTER_MODEL", "qwen2.5:1.5b")
+ROUTER_MODEL = os.getenv("ROUTER_MODEL", "qwen2.5:7b")
 MEDICAL_MODEL = os.getenv("MEDICAL_MODEL", "medgemma:4b")
 FISH_MODEL = os.getenv("FISH_MODEL", "qwen2.5:7b")
 
