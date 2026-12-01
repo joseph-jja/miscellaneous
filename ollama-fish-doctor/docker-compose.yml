@@ -6,6 +6,7 @@ networks:
 services: 
   ollama:
     image: ollama/ollama:latest
+    shm_size: '8gb'
     container_name: ollama
     ports: 
       - "127.0.0.1:11434:11434" 
